@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behavior Monitoring App - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <h1>Behavior Monitoring App</h1>
+            <p class="subtitle">Chore Management & Rewards</p>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="role">Role:</label>
+                    <select id="role" name="role" required>
+                        <option value="">Select a role...</option>
+                        <option value="parent">Parent</option>
+                        <option value="kid">Kid</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+            
+            <div class="separator">OR</div>
+            
+            <div class="demo-section">
+                <p class="demo-label">Quick Demo Access:</p>
+                <button type="button" class="btn btn-secondary" onclick="demoParent()">Parent Demo</button>
+                <button type="button" class="btn btn-secondary" onclick="demoKid()">Kid Demo</button>
+            </div>
+            
+            <div class="setup-section">
+                <p class="setup-label">New User? Create account:</p>
+                <button type="button" class="btn btn-outline" onclick="showSignup()">Sign Up</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSignup()">&times;</span>
+            <h2>Create New Account</h2>
+            
+            <form id="signupForm" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label for="signupUsername">Username:</label>
+                    <input type="text" id="signupUsername" name="signupUsername" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword">Password:</label>
+                    <input type="password" id="signupPassword" name="signupPassword" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupRole">Role:</label>
+                    <select id="signupRole" name="signupRole" required>
+                        <option value="">Select a role...</option>
+                        <option value="parent">Parent</option>
+                        <option value="kid">Kid</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupName">Display Name:</label>
+                    <input type="text" id="signupName" name="signupName" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

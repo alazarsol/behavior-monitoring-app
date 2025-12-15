@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kid Dashboard - Behavior Monitoring App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">My Dashboard</h1>
+            <div class="nav-right">
+                <span class="user-info">
+                    <span id="currentUser"></span>
+                    <button class="btn btn-logout" onclick="logout()">Logout</button>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container kid-dashboard">
+        <main class="main-content-full">
+            <!-- Points Card -->
+            <section class="points-section">
+                <div class="points-card">
+                    <h2>My Points Balance</h2>
+                    <div class="points-display">
+                        <span id="currentPoints" class="points-number">0</span>
+                        <span class="points-label">points</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tabs Navigation -->
+            <div class="kid-tabs">
+                <button class="tab-btn active" onclick="switchKidView('assigned')">Assigned Chores</button>
+                <button class="tab-btn" onclick="switchKidView('completed')">Completed Chores</button>
+                <button class="tab-btn" onclick="switchKidView('history')">Points History</button>
+            </div>
+
+            <!-- Assigned Chores View -->
+            <section id="assignedView" class="kid-view active">
+                <h2>My Chores</h2>
+                <div id="assignedChores" class="chores-grid">
+                    <p class="empty-state">No chores assigned yet</p>
+                </div>
+            </section>
+
+            <!-- Completed Chores View -->
+            <section id="completedView" class="kid-view">
+                <h2>Completed Chores</h2>
+                <div id="completedChores" class="chores-grid">
+                    <p class="empty-state">No completed chores yet</p>
+                </div>
+            </section>
+
+            <!-- Points History View -->
+            <section id="historyView" class="kid-view">
+                <h2>Points History</h2>
+                <div id="pointsHistory" class="history-list">
+                    <p class="empty-state">No point transactions yet</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Mark Complete Modal -->
+    <div id="markCompleteModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeMarkComplete()">&times;</span>
+            <h2>Mark Chore as Complete</h2>
+            
+            <div id="completeContent">
+                <p id="choreInfo"></p>
+                <textarea id="completeNotes" placeholder="Add notes (optional)" rows="4"></textarea>
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="confirmMarkComplete()">Submit for Review</button>
+                <button class="btn btn-secondary" onclick="closeMarkComplete()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="kid-dashboard.js"></script>
+</body>
+</html>
