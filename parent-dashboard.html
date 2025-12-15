@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Dashboard - Behavior Monitoring App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">Parent Dashboard</h1>
+            <div class="nav-right">
+                <span class="user-info">
+                    <span id="currentUser"></span>
+                    <button class="btn btn-logout" onclick="logout()">Logout</button>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <h2>Menu</h2>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" onclick="switchView('overview')">Overview</button>
+                <button class="nav-btn" onclick="switchView('kids')">Kids</button>
+                <button class="nav-btn" onclick="switchView('chores')">Chores</button>
+                <button class="nav-btn" onclick="switchView('data')">Data Management</button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <!-- Overview View -->
+            <section id="overviewView" class="view active">
+                <h2>Family Overview</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Kids</h3>
+                        <p id="totalKids" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Chores</h3>
+                        <p id="activeChores" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Completed This Week</h3>
+                        <p id="completedWeek" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Points Awarded</h3>
+                        <p id="totalPoints" class="stat-number">0</p>
+                    </div>
+                </div>
+
+                <h3>Recent Activity</h3>
+                <div id="recentActivity" class="activity-list">
+                    <p class="empty-state">No recent activity</p>
+                </div>
+            </section>
+
+            <!-- Kids View -->
+            <section id="kidsView" class="view">
+                <h2>Manage Kids</h2>
+                <button class="btn btn-primary" onclick="showAddKidForm()">+ Add New Kid</button>
+
+                <div id="kidsList" class="kids-grid">
+                    <p class="empty-state">No kids added yet</p>
+                </div>
+            </section>
+
+            <!-- Chores View -->
+            <section id="choresView" class="view">
+                <h2>Manage Chores</h2>
+                
+                <div class="chores-header">
+                    <button class="btn btn-primary" onclick="showAddChoreForm()">+ Create New Chore</button>
+                </div>
+
+                <div class="chores-filters">
+                    <label>Filter by Status:</label>
+                    <select id="choreStatusFilter" onchange="filterChores()">
+                        <option value="all">All</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                        <option value="approved">Approved</option>
+                    </select>
+                </div>
+
+                <div id="choresList" class="chores-list">
+                    <p class="empty-state">No chores created yet</p>
+                </div>
+            </section>
+
+            <!-- Data Management View -->
+            <section id="dataView" class="view">
+                <h2>Data Management</h2>
+                
+                <div class="data-section">
+                    <h3>Export Data</h3>
+                    <p>Export all data to CSV format for backup or external use:</p>
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="exportAllData()">Export All Data</button>
+                        <button class="btn btn-secondary" onclick="exportKidsData()">Export Kids</button>
+                        <button class="btn btn-secondary" onclick="exportChoresData()">Export Chores</button>
+                    </div>
+                </div>
+
+                <div class="data-section">
+                    <h3>Import Data</h3>
+                    <p>Import previously exported CSV files:</p>
+                    <input type="file" id="importFile" accept=".csv">
+                    <button class="btn btn-secondary" onclick="importData()">Import CSV</button>
+                </div>
+
+                <div class="data-section">
+                    <h3>Danger Zone</h3>
+                    <p style="color: #d32f2f;">Warning: These actions cannot be undone!</p>
+                    <button class="btn btn-danger" onclick="resetAllData()">Reset All Data</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Kid Modal -->
+    <div id="addKidModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddKidForm()">&times;</span>
+            <h2>Add New Kid</h2>
+            
+            <form id="addKidForm" onsubmit="handleAddKid(event)">
+                <div class="form-group">
+                    <label for="kidName">Kid's Name:</label>
+                    <input type="text" id="kidName" name="kidName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="kidUsername">Username:</label>
+                    <input type="text" id="kidUsername" name="kidUsername" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="kidPassword">Password:</label>
+                    <input type="password" id="kidPassword" name="kidPassword" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Add Kid</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Chore Modal -->
+    <div id="addChoreModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddChoreForm()">&times;</span>
+            <h2>Create New Chore</h2>
+            
+            <form id="addChoreForm" onsubmit="handleAddChore(event)">
+                <div class="form-group">
+                    <label for="choreName">Chore Name:</label>
+                    <input type="text" id="choreName" name="choreName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="choreDesc">Description:</label>
+                    <textarea id="choreDesc" name="choreDesc" rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="chorePoints">Points Value:</label>
+                    <input type="number" id="chorePoints" name="chorePoints" min="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="choreFreq">Frequency:</label>
+                    <select id="choreFreq" name="choreFreq" required>
+                        <option value="once">One-time</option>
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly">Monthly</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="assignKid">Assign to Kid:</label>
+                    <select id="assignKid" name="assignKid" required>
+                        <option value="">Select a kid...</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Create Chore</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Approve Points Modal -->
+    <div id="approvePointsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeApprovePoints()">&times;</span>
+            <h2>Approve Points</h2>
+            
+            <div id="approveContent"></div>
+            
+            <div class="approve-buttons">
+                <button class="btn btn-primary" onclick="confirmApprovePoints()">Approve</button>
+                <button class="btn btn-secondary" onclick="closeApprovePoints()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="parent-dashboard.js"></script>
+</body>
+</html>
