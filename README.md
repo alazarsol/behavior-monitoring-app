@@ -31,14 +31,14 @@ A simple web-based chore management and reward system for families. Parents can 
 
 The app comes with demo data pre-loaded:
 
-**Parent Account:**
-- Username: `parent`
-- Password: `demo`
-- Role: Parent
+**Parent Accounts:**
+- Username: `alazar`, Password: `demo`, Name: Alazar
+- Username: `meseret`, Password: `demo`, Name: Meseret
 
 **Kid Accounts:**
-- Username: `kid1`, Password: `demo`, Name: Tommy
-- Username: `kid2`, Password: `demo`, Name: Emma
+- Username: `kid1`, Password: `demo`, Name: Abemelek
+- Username: `kid2`, Password: `demo`, Name: Kaleb
+- Username: `kid3`, Password: `demo`, Name: Ethiel
 
 Or click "Parent Demo" or "Kid Demo" buttons for quick access.
 
@@ -78,7 +78,9 @@ The app supports exporting/importing the following data:
 ### Kids CSV
 ```
 KID_ID,NAME,POINTS,PARENT_ID
-"kid1","Tommy",150,"parent1"
+"kid1","Abemelek",150,"parent1"
+"kid2","Kaleb",200,"parent1"
+"kid3","Ethiel",100,"parent2"
 ```
 
 ### Chores CSV

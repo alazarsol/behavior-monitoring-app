@@ -12,14 +12,17 @@ class AppData {
         // Initialize with demo data if storage is empty
         if (this.users.length === 0) {
             this.users = [
-                { id: 'parent1', username: 'parent', password: 'demo', role: 'parent', name: 'Sarah' },
-                { id: 'kid1', username: 'kid1', password: 'demo', role: 'kid', name: 'Tommy' },
-                { id: 'kid2', username: 'kid2', password: 'demo', role: 'kid', name: 'Emma' }
+                { id: 'parent1', username: 'alazar', password: 'demo', role: 'parent', name: 'Alazar' },
+                { id: 'parent2', username: 'meseret', password: 'demo', role: 'parent', name: 'Meseret' },
+                { id: 'kid1', username: 'kid1', password: 'demo', role: 'kid', name: 'Abemelek' },
+                { id: 'kid2', username: 'kid2', password: 'demo', role: 'kid', name: 'Kaleb' },
+                { id: 'kid3', username: 'kid3', password: 'demo', role: 'kid', name: 'Ethiel' }
             ];
             
             this.kids = [
-                { id: 'kid1', name: 'Tommy', parentId: 'parent1', points: 150 },
-                { id: 'kid2', name: 'Emma', parentId: 'parent1', points: 200 }
+                { id: 'kid1', name: 'Abemelek', parentId: 'parent1', points: 150 },
+                { id: 'kid2', name: 'Kaleb', parentId: 'parent1', points: 200 },
+                { id: 'kid3', name: 'Ethiel', parentId: 'parent2', points: 100 }
             ];
 
             this.chores = [
@@ -53,6 +56,16 @@ class AppData {
                     status: 'completed',
                     createdAt: new Date(Date.now() - 3*60*60*1000).toISOString(),
                     completedAt: new Date(Date.now() - 2*60*60*1000).toISOString()
+                },
+                {
+                    id: 'chore4',
+                    name: 'Take out trash',
+                    description: 'Take out the trash and recycling',
+                    points: 25,
+                    frequency: 'weekly',
+                    assignedTo: 'kid3',
+                    status: 'pending',
+                    createdAt: new Date(Date.now() - 1*24*60*60*1000).toISOString()
                 }
             ];
 
@@ -420,7 +433,7 @@ function handleLogin(event) {
             window.location.href = 'kid-dashboard.html';
         }
     } else {
-        alert('Invalid credentials. Try: username="parent", password="demo", role="Parent" or username="kid1", password="demo", role="Kid"');
+        alert('Invalid credentials. Try: username="alazar", password="demo", role="Parent" or username="kid1", password="demo", role="Kid"');
     }
 }
 
