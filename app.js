@@ -2,6 +2,7 @@
 class AppData {
     constructor() {
         this.users = this.loadFromStorage('users') || [];
+        this.parents = this.loadFromStorage('parents') || [];
         this.kids = this.loadFromStorage('kids') || [];
         this.chores = this.loadFromStorage('chores') || [];
         this.transactions = this.loadFromStorage('transactions') || [];
@@ -17,6 +18,10 @@ class AppData {
                 { id: 'kid2', username: 'kid2', password: 'demo', role: 'kid', name: 'Emma' }
             ];
             
+            this.parents = [
+                { id: 'parent1', name: 'Sarah' }
+            ];
+
             this.kids = [
                 { id: 'kid1', name: 'Tommy', parentId: 'parent1', points: 150 },
                 { id: 'kid2', name: 'Emma', parentId: 'parent1', points: 200 }
@@ -84,6 +89,7 @@ class AppData {
 
     saveToStorage() {
         localStorage.setItem('users', JSON.stringify(this.users));
+        localStorage.setItem('parents', JSON.stringify(this.parents));
         localStorage.setItem('kids', JSON.stringify(this.kids));
         localStorage.setItem('chores', JSON.stringify(this.chores));
         localStorage.setItem('transactions', JSON.stringify(this.transactions));
@@ -104,6 +110,17 @@ class AppData {
 
     authenticateUser(username, password, role) {
         return this.users.find(u => u.username === username && u.password === password && u.role === role);
+    }
+
+    addParent(username, password, name) {
+        const parentUser = this.addUser(username, password, 'parent', name);
+        const parent = {
+            id: parentUser.id,
+            name
+        };
+        this.parents.push(parent);
+        this.saveToStorage();
+        return parent;
     }
 
     addKid(name, username, password, parentId) {
@@ -443,9 +460,9 @@ function handleSignup(event) {
         return;
     }
 
-    const user = appData.addUser(username, password, role, name);
-
-    if (role === 'kid') {
+    if (role === 'parent') {
+        appData.addParent(username, password, name);
+    } else if (role === 'kid') {
         // Need to find parent to associate with - for now, use first parent
         const parent = appData.users.find(u => u.role === 'parent');
         if (parent) {
@@ -526,3 +543,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+// DEMO DATA FUNCTIONS
+function demoParent() {
+    // Auto-login as parent
+    const parent = appData.users.find(u => u.role === 'parent');
+    if (parent) {
+        setCurrentUser(parent);
+        window.location.href = 'parent-dashboard.html';
+    }
+}
+
+function demoKid() {
+    // Auto-login as first kid
+    const kid = appData.users.find(u => u.role === 'kid');
+    if (kid) {
+        setCurrentUser(kid);
+        window.location.href = 'kid-dashboard.html';
+    }
+}

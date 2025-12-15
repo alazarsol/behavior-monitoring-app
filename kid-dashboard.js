@@ -195,22 +195,3 @@ function loadPointsHistory() {
         }).join('');
     }
 }
-
-// DEMO DATA FUNCTIONS
-function demoParent() {
-    // Auto-login as parent
-    const parent = appData.users.find(u => u.role === 'parent');
-    if (parent) {
-        setCurrentUser(parent);
-        window.location.href = 'parent-dashboard.html';
-    }
-}
-
-function demoKid() {
-    // Auto-login as first kid
-    const kid = appData.users.find(u => u.role === 'kid');
-    if (kid) {
-        setCurrentUser(kid);
-        window.location.href = 'kid-dashboard.html';
-    }
-}
